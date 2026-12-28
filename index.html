@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فیکس‌مارکت تبریز | مرجع تخصصی استادکاران تبریز</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
+    body { background-color: #f3f4f6; color: #1f2937; padding-bottom: 80px; }
+    header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; padding: 24px 16px 34px; text-align: center; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
+    header h1 { font-size: 1.4rem; font-weight: bold; margin-bottom: 6px; }
+    header p { font-size: 0.85rem; opacity: 0.95; }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .search-box { background: white; padding: 14px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-top: -26px; display: flex; flex-direction: column; gap: 10px; }
+    input, select { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.9rem; background: #f8fafc; color: #0f172a; }
+    .filters { display: flex; gap: 8px; }
+    .section-title { font-size: 1rem; font-weight: bold; margin: 18px 0 12px; display: flex; justify-content: space-between; align-items: center; }
+    .badge-count { background: #dbeafe; color: #1d4ed8; font-size: 0.8rem; padding: 4px 10px; border-radius: 20px; }
+    .card { background: white; border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+    .card.vip { border: 2px solid #f59e0b; background: #fffbeb; }
+    .vip-bar { display: inline-block; background: #f59e0b; color: #fff; font-size: 0.75rem; font-weight: bold; padding: 3px 10px; border-radius: 8px; margin-bottom: 10px; }
+    .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .avatar { width: 48px; height: 48px; border-radius: 50%; background: #2563eb; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.1rem; flex-shrink: 0; }
+    .card.vip .avatar { background: #d97706; }
+    .info h3 { font-size: 1rem; font-weight: bold; color: #111827; }
+    .verified { color: #059669; font-size: 0.78rem; display: block; margin-top: 2px; }
+    .job { font-size: 0.88rem; color: #475569; margin-top: 3px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tag { background: #eff6ff; color: #1e40af; font-size: 0.78rem; padding: 4px 8px; border-radius: 6px; }
+    .desc { font-size: 0.85rem; color: #334155; line-height: 1.6; margin-bottom: 14px; }
+    .actions { display: flex; gap: 8px; }
+    .btn { flex: 1; text-align: center; padding: 10px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 0.88rem; }
+    .btn-call { background: #16a34a; color: white; }
+    .btn-wa { background: #e0f2fe; color: #0369a1; }
+    .empty-msg { display: none; text-align: center; background: white; padding: 24px; border-radius: 16px; color: #64748b; font-size: 0.9rem; }
+    .cta-box { background: #1e293b; color: white; padding: 18px; border-radius: 16px; text-align: center; margin-top: 20px; }
+    .btn-register { display: inline-block; background: #f59e0b; color: #111827; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 0.88rem; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🔧 فیکس‌مارکت تبریز</h1>
+  <p>دسترسی سریع به استادکاران تاییدشده محله‌های تبریز</p>
+</header>
+
+<div class="container">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="جستجوی تخصص یا نام (مثلاً: لوله‌کش، پکیج، برقکار...)">
+    <div class="filters">
+      <select id="neighborhoodFilter">
+        <option value="all">همه محله‌های تبریز</option>
+        <option value="ولیعصر">ولیعصر</option>
+        <option value="آبرسان">آبرسان</option>
+        <option value="یاغچیان">یاغچیان</option>
+        <option value="نصف‌راه">نصف‌راه</option>
+        <option value="زعفرانیه">زعفرانیه</option>
+        <option value="ائل‌گلی">ائل‌گلی</option>
+        <option value="منظریه">منظریه</option>
+        <option value="چایکنار">چایکنار</option>
+      </select>
+      <select id="categoryFilter">
+        <option value="all">همه تخصص‌ها</option>
+        <option value="تاسیسات">تاسیسات و لوله‌کشی</option>
+        <option value="برق">برق‌کاری و آیفون</option>
+        <option value="پکیج">تعمیر پکیج و آبگرمکن</option>
+        <option value="درب">درب اتوماتیک و کرکره</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span>استادکاران فعال در تبریز</span>
+    <span class="badge-count" id="resultCount">۳ استادکار</span>
+  </div>
+
+  <div id="emptyMsg" class="empty-msg">
+    در این محله و تخصص هنوز استادکاری ثبت نشده است.
+  </div>
+
+  <div id="cardsList">
+    <div class="card vip" data-neighborhood="ولیعصر زعفرانیه ائل‌گلی" data-category="تاسیسات">
+      <div class="vip-bar">⭐ پین طلایی محله</div>
+      <div class="card-header">
+        <div class="avatar">ر</div>
+        <div class="info">
+          <h3>استاد رحیمی (نمونه)</h3>
+          <span class="verified">✔ تاییدشده</span>
+          <div class="job">تاسیسات، لوله‌کشی و تشخیص ترکیدگی</div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">📍 ولیعصر</span>
+        <span class="tag">📍 زعفرانیه</span>
+        <span class="tag">📍 ائل‌گلی</span>
+      </div>
+      <div class="desc">اعزام فوری در کمتر از ۳۰ دقیقه در مناطق ولیعصر و زعفرانیه. اجرای لوله‌کشی سرد و گرم و رفع نم با دستگاه.</div>
+      <div class="actions">
+        <a href="tel:09306949824" class="btn btn-call">📞 تماس مستقیم</a>
+        <a href="https://wa.me" class="btn btn-wa">💬 واتساپ</a>
+      </div>
+    </div>
+
+    <div class="card" data-neighborhood="آبرسان چایکنار نصف‌راه" data-category="پکیج">
+      <div class="card-header">
+        <div class="avatar">م</div>
+        <div class="info">
+          <h3>مهندس محمدی (نمونه)</h3>
+          <span class="verified">✔ تاییدشده</span>
+          <div class="job">تعمیر تخصصی پکیج و آبگرمکن دیواری</div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">📍 آبرسان</span>
+        <span class="tag">📍 چایکنار</span>
+        <span class="tag">📍 نصف‌راه</span>
+      </div>
+      <div class="desc">سرویس کامل، اسیدشویی و رفع ارور انواع پکیج‌های ایرانی و خارجی در محل بدون نیاز به جابه‌جایی.</div>
+      <div class="actions">
+        <a href="tel:09306949824" class="btn btn-call">📞 تماس مستقیم</a>
+        <a href="https://wa.me" class="btn btn-wa">💬 واتساپ</a>
+      </div>
+    </div>
+
+    <div class="card" data-neighborhood="یاغچیان منظریه ولیعصر" data-category="برق">
+      <div class="card-header">
+        <div class="avatar">ع</div>
+        <div class="info">
+          <h3>استاد علیزاده (نمونه)</h3>
+          <div class="job">برق‌کاری ساختمان و تعمیر آیفون تصویری</div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">📍 یاغچیان</span>
+        <span class="tag">📍 منظریه</span>
+        <span class="tag">📍 ولیعصر</span>
+      </div>
+      <div class="desc">رفع اتصالی برق، نصب لوستر، نورپردازی مدرن و تعمیر تخصصی انواع آیفون‌های صوتی و تصویری در تبریز.</div>
+      <div class="actions">
+        <a href="tel:09306949824" class="btn btn-call">📞 تماس مستقیم</a>
+        <a href="https://wa.me" class="btn btn-wa">💬 واتساپ</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-box">
+    <h3>استادکار فنی در تبریز هستید؟</h3>
+    <p style="font-size:0.82rem; color:#cbd5e1; margin-top:6px;">پروفایل و شماره تماس خود را رایگان ثبت کنید.</p>
+    <a href="https://wa.me" class="btn-register">➕ ثبت رایگان استادکار</a>
+  </div>
+</div>
+
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const neighborhoodFilter = document.getElementById('neighborhoodFilter');
+  const categoryFilter = document.getElementById('categoryFilter');
+  const cards = document.querySelectorAll('.card');
+  const resultCount = document.getElementById('resultCount');
+  const emptyMsg = document.getElementById('emptyMsg');
+
+  function updateList() {
+    const q = searchInput.value.trim().toLowerCase();
+    const n = neighborhoodFilter.value;
+    const c = categoryFilter.value;
+    let count = 0;
+
+    cards.forEach(function(card) {
+      const text = card.textContent.toLowerCase();
+      const cardN = card.getAttribute('data-neighborhood') || '';
+      const cardC = card.getAttribute('data-category') || '';
+
+      const okSearch = q === '' || text.indexOf(q) !== -1;
+      const okNeigh = n === 'all' || cardN.indexOf(n) !== -1;
+      const okCat = c === 'all' || cardC === c;
+
+      if (okSearch && okNeigh && okCat) {
+        card.style.display = 'block';
+        count++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    resultCount.textContent = count + ' استادکار';
+    emptyMsg.style.display = count === 0 ? 'block' : 'none';
+  }
+
+  searchInput.addEventListener('input', updateList);
+  neighborhoodFilter.addEventListener('change', updateList);
+  categoryFilter.addEventListener('change', updateList);
+</script>
+
+</body>
+</html>
