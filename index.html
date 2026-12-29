@@ -1,491 +1,338 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0f172a">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>فیکس‌مارکت تبریز | مرجع جامع استادکاران و خدمات فنی کل تبریز</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فیکس‌مارکت تبریز | مرجع استادکاران</title>
+  <link href="https://jsdelivr.net" rel="stylesheet" />
   <style>
-    :root {
-      --primary: #1d4ed8;
-      --primary-dark: #0f172a;
-      --accent: #f59e0b;
-      --success: #16a34a;
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background-color: var(--bg); color: var(--text); padding-bottom: 95px; line-height: 1.5; }
-    
-    header {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-      color: white;
-      padding: 24px 16px 44px;
-      text-align: center;
-      border-bottom-left-radius: 28px;
-      border-bottom-right-radius: 28px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
-      position: relative;
-    }
-    .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 760px; margin: 0 auto 12px; }
-    .city-badge { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 20px; font-size: 0.76rem; font-weight: bold; }
-    .share-site-btn { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.76rem; font-weight: bold; cursor: pointer; }
-    header h1 { font-size: 1.5rem; font-weight: bold; margin-bottom: 6px; letter-spacing: -0.3px; }
-    header p { font-size: 0.85rem; color: #dbeafe; }
-
-    .container { max-width: 760px; margin: 0 auto; padding: 0 14px; }
-
-    .search-box {
-      background: var(--surface);
-      padding: 16px;
-      border-radius: 20px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.07);
-      margin-top: -30px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      border: 1px solid rgba(255,255,255,0.8);
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      background: #f8fafc;
-      color: var(--primary-dark);
-      outline: none;
-      transition: all 0.2s;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1); }
-    .filters { display: flex; gap: 8px; }
-    .reset-btn {
-      background: #eff6ff;
-      color: var(--primary);
-      border: 1px solid #bfdbfe;
-      padding: 9px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: bold;
-      cursor: pointer;
-      display: none;
-    }
-
-    .section-title { font-size: 1rem; font-weight: bold; margin: 22px 0 12px; display: flex; justify-content: space-between; align-items: center; }
-    .badge-count { background: #dbeafe; color: #1e40af; font-size: 0.8rem; padding: 4px 12px; border-radius: 20px; font-weight: bold; }
-
-    .card {
-      background: var(--surface);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .card:active { transform: scale(0.985); }
-    .card.vip { border: 2px solid var(--accent); background: linear-gradient(to bottom, #fffbeb, #ffffff); }
-    .card-top-badges { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .vip-bar { background: var(--accent); color: #fff; font-size: 0.74rem; font-weight: bold; padding: 3px 10px; border-radius: 8px; }
-    .status-online { background: #dcfce7; color: #15803d; font-size: 0.74rem; font-weight: bold; padding: 3px 8px; border-radius: 8px; }
-    .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .avatar {
-      width: 52px; height: 52px;
-      border-radius: 15px;
-      background: var(--primary);
-      color: white;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: bold; font-size: 1.25rem; flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.2);
-    }
-    .card.vip .avatar { background: #d97706; box-shadow: 0 4px 10px rgba(217, 119, 6, 0.25); }
-    .info h3 { font-size: 1.04rem; font-weight: bold; color: var(--primary-dark); }
-    .verified { color: #059669; font-size: 0.78rem; display: inline-block; margin-top: 2px; font-weight: bold; }
-    .job { font-size: 0.86rem; color: #475569; margin-top: 3px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .tag { background: #f1f5f9; color: #334155; font-size: 0.76rem; padding: 4px 9px; border-radius: 8px; border: 1px solid #e2e8f0; }
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid #f1f5f9;
-      padding-top: 10px;
-      font-size: 0.83rem;
-      color: var(--primary);
-      font-weight: bold;
-    }
-
-    .empty-msg {
-      display: none;
-      text-align: center;
-      background: var(--surface);
-      padding: 32px 16px;
-      border-radius: 18px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.8;
-      border: 1px dashed #cbd5e1;
-    }
-
-    .cta-box {
-      background: linear-gradient(135deg, var(--primary-dark), #1e293b);
-      color: white;
-      padding: 22px 18px;
-      border-radius: 20px;
-      text-align: center;
-      margin-top: 24px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
-    }
-    .btn-register {
-      display: inline-block;
-      background: var(--accent);
-      color: var(--primary-dark);
-      padding: 13px 24px;
-      border-radius: 12px;
-      border: none;
-      font-weight: bold;
-      font-size: 0.94rem;
-      margin-top: 14px;
-      cursor: pointer;
-      width: 100%;
-      max-width: 320px;
-    }
-
-    footer { text-align: center; margin-top: 26px; font-size: 0.8rem; color: var(--muted); line-height: 1.9; }
-    .admin-link {
-      background: #e2e8f0;
-      border: none;
-      color: #334155;
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      font-weight: bold;
-      margin-top: 8px;
-      cursor: pointer;
-    }
-
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(2px);
-      z-index: 1000;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .modal-box {
-      background: var(--surface);
-      width: 100%;
-      max-width: 760px;
-      max-height: 92vh;
-      overflow-y: auto;
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
-      padding: 20px 16px 30px;
-      box-shadow: 0 -10px 30px rgba(0,0,0,0.2);
-    }
-    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
-    .close-btn { background: #f1f5f9; border: none; padding: 7px 14px; border-radius: 10px; font-weight: bold; color: #334155; cursor: pointer; }
-    .shop-detail-row { background: #f8fafc; padding: 11px 13px; border-radius: 12px; margin-bottom: 8px; font-size: 0.86rem; line-height: 1.65; border: 1px solid #f1f5f9; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
-    .c-btn {
-      text-align: center;
-      padding: 12px 8px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 0.86rem;
-      display: block;
-      border: none;
-      cursor: pointer;
-    }
-    .c-call { background: var(--success); color: white; grid-column: span 2; font-size: 0.96rem; }
-    .c-copy { background: #e2e8f0; color: var(--primary-dark); }
-    .c-share { background: #fef3c7; color: #92400e; }
-    .c-bale { background: #0d9488; color: white; }
-    .c-rubika { background: #7c3aed; color: white; }
-    .c-tg { background: #0284c7; color: white; grid-column: span 2; }
-    .form-group { margin-bottom: 11px; text-align: right; }
-    .form-group label { display: block; font-size: 0.82rem; font-weight: bold; margin-bottom: 4px; color: #334155; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+    body { background: #f1f5f9; color: #0f172a; padding-bottom: 40px; }
+    .header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 18px 16px 26px; border-radius: 0 0 24px 24px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 12px; }
+    .badge { background: rgba(255,255,255,0.16); padding: 6px 12px; border-radius: 20px; border: none; color: #fff; cursor: pointer; font-size: 12px; }
+    .title { text-align: center; font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .subtitle { text-align: center; font-size: 12px; color: #cbd5e1; }
+    .search-box { background: #fff; margin: 14px 14px 10px; padding: 12px; border-radius: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+    .search-input { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 10px; font-size: 13px; }
+    .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 12px; background: #f8fafc; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 14px 12px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { background: #fff; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 20px; font-size: 12px; white-space: nowrap; cursor: pointer; color: #334155; }
+    .chip.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+    .reset-btn { width: 100%; margin-top: 8px; padding: 8px; background: #e2e8f0; border: none; border-radius: 8px; font-size: 12px; cursor: pointer; display: none; }
+    .list-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 16px 10px; }
+    .count { background: #dbeafe; color: #1d4ed8; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+    .cards { padding: 0 14px; display: flex; flex-direction: column; gap: 12px; }
+    .card { background: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; cursor: pointer; }
+    .card.pin { border: 2px solid #f59e0b; background: #fffbeb; }
+    .card-top { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 11px; }
+    .status { background: #dcfce7; color: #15803d; padding: 3px 8px; border-radius: 8px; font-weight: bold; }
+    .gold { background: #f59e0b; color: #fff; padding: 3px 8px; border-radius: 8px; font-weight: bold; }
+    .card-body { display: flex; gap: 12px; align-items: center; }
+    .avatar { width: 48px; height: 48px; border-radius: 12px; background: #2563eb; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; flex-shrink: 0; }
+    .info h3 { font-size: 15px; margin-bottom: 4px; }
+    .verified { color: #059669; font-size: 11px; font-weight: bold; margin-bottom: 4px; }
+    .job { font-size: 12px; color: #475569; }
+    .areas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag { background: #f1f5f9; padding: 4px 8px; border-radius: 6px; font-size: 11px; color: #334155; }
+    .card-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; color: #2563eb; font-size: 12px; font-weight: bold; }
+    .cta { background: #0f172a; color: #fff; margin: 20px 14px; padding: 18px; border-radius: 18px; text-align: center; }
+    .cta button { margin-top: 12px; width: 100%; padding: 12px; background: #f59e0b; color: #0f172a; border: none; border-radius: 12px; font-weight: bold; font-size: 14px; cursor: pointer; }
+    .footer { text-align: center; font-size: 12px; color: #64748b; padding: 10px; }
+    .admin-btn { margin-top: 8px; padding: 7px 14px; background: #e2e8f0; border: none; border-radius: 8px; font-size: 11px; cursor: pointer; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.7); z-index: 99; align-items: center; justify-content: center; padding: 14px; }
+    .modal.open { display: flex; }
+    .modal-box { background: #fff; width: 100%; max-width: 440px; border-radius: 18px; padding: 18px; max-height: 90vh; overflow-y: auto; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px; }
+    .close-btn { background: #fee2e2; color: #dc2626; border: none; padding: 5px 10px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .detail-row { margin-bottom: 10px; font-size: 13px; line-height: 1.6; }
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .btn { padding: 11px; border-radius: 10px; border: none; text-align: center; text-decoration: none; font-size: 12px; font-weight: bold; cursor: pointer; display: block; }
+    .btn-call { background: #16a34a; color: #fff; grid-column: span 2; font-size: 14px; }
+    .btn-sms { background: #0284c7; color: #fff; grid-column: span 2; }
+    .btn-gray { background: #e2e8f0; color: #1e293b; }
+    .btn-bale { background: #00b894; color: #fff; }
+    .btn-rubika { background: #6c5ce7; color: #fff; }
+    .btn-tg { background: #0984e3; color: #fff; grid-column: span 2; }
+    .field { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 10px; font-size: 13px; }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="header-top">
-    <span class="city-badge">📍 کلانشهر تبریز</span>
-    <button class="share-site-btn" onclick="sharePlatform()">📤 ارسال لینک سایت</button>
+<div class="header">
+  <div class="top-bar">
+    <span>📍 کلانشهر تبریز (۵۰ محله)</span>
+    <button class="badge" onclick="shareSite()">📤 ارسال لینک سایت</button>
   </div>
-  <h1>🔧 فیکس‌مارکت تبریز</h1>
-  <p>بانک جامع استادکاران و خدمات فنی تمام محله‌ها و مناطق تبریز</p>
-</header>
-
-<div class="container">
-  <div class="search-box">
-    <input type="text" id="searchInput" placeholder="جستجو در کل تبریز (محله، نام استادکار یا تخصص...)">
-    <div class="filters">
-      <select id="neighborhoodFilter">
-        <option value="all">همه محله‌ها و مناطق تبریز</option>
-        <optgroup label="شرق و شمال‌شرق تبریز">
-          <option value="ولیعصر">ولیعصر</option>
-          <option value="ائل‌گلی">ائل‌گلی</option>
-          <option value="زعفرانیه">زعفرانیه</option>
-          <option value="رشدیه">رشدیه</option>
-          <option value="باغمیشه">باغمیشه</option>
-          <option value="الهیه">الهیه</option>
-          <option value="مرزداران">مرزداران</option>
-          <option value="نصر">شهرک نصر</option>
-          <option value="فرشته">فرشته</option>
-          <option value="یاغچیان">یاغچیان</option>
-          <option value="پرواز">پرواز</option>
-          <option value="رجایی‌شهر">رجایی‌شهر</option>
-          <option value="گلپارک">گلپارک</option>
-          <option value="ولی‌امر">ولی‌امر</option>
-        </optgroup>
-        <optgroup label="مرکز تبریز">
-          <option value="آبرسان">آبرسان</option>
-          <option value="عباسی">عباسی</option>
-          <option value="چایکنار">چایکنار</option>
-          <option value="منصور">چهارراه منصور</option>
-          <option value="شهناز">شهناز و شریعتی</option>
-          <option value="پاستور">پاستور و طالقانی</option>
-          <option value="مارالان">مارالان</option>
-          <option value="تپلی‌باغ">تپلی‌باغ</option>
-          <option value="گلگشت">گلگشت و بیمارستان امام</option>
-          <option value="دانشگاه">میدان دانشگاه</option>
-          <option value="بازار">بازار و تربیت</option>
-          <option value="سرباز شهید">سرباز شهید</option>
-          <option value="سیلاب">سیلاب</option>
-          <option value="یوسف‌آباد">یوسف‌آباد</option>
-        </optgroup>
-        <optgroup label="غرب و جنوب تبریز">
-          <option value="نصف‌راه">نصف‌راه</option>
-          <option value="منظریه">منظریه</option>
-          <option value="ابوریحان">ابوریحان</option>
-          <option value="لاله">لاله و شهرک نور</option>
-          <option value="راه‌آهن">راه‌آهن</option>
-          <option value="خطیب">خطیب</option>
-          <option value="رسالت">رسالت</option>
-          <option value="قراملک">قراملک</option>
-          <option value="حکم‌آباد">حکم‌آباد</option>
-          <option value="شام‌غازی">شام‌غازی</option>
-          <option value="اندیشه">شهرک اندیشه</option>
-          <option value="سهند">شهر جدید سهند</option>
-          <option value="سردرود">سردرود</option>
-          <option value="باسمنج">باسمنج</option>
-        </optgroup>
-        <optgroup label="شمال تبریز">
-          <option value="ایده‌لو">ایده‌لو</option>
-          <option value="دارایی">دارایی</option>
-          <option value="شمس تبریزی">شمس تبریزی</option>
-          <option value="فهمیده">میدان فهمیده</option>
-          <option value="ارم">شهرک ارم</option>
-          <option value="پاسداران">اتوبان پاسداران</option>
-          <option value="یکه‌دکان">یکه‌دکان</option>
-          <option value="قدس">خیابان قدس</option>
-        </optgroup>
-      </select>
-
-      <select id="categoryFilter">
-        <option value="all">همه تخصص‌ها</option>
-        <option value="تاسیسات">تاسیسات و لوله‌کشی</option>
-        <option value="برق">برق‌کاری و آیفون</option>
-        <option value="پکیج">تعمیر پکیج و آبگرمکن</option>
-        <option value="درب">درب اتوماتیک و کرکره</option>
-        <option value="لوازم خانگی">تعمیر لوازم خانگی</option>
-        <option value="کابینت">کابینت و نجاری</option>
-        <option value="نقاشی">نقاشی و بازسازی</option>
-        <option value="شیشه">شیشه‌بری و سکوریت</option>
-      </select>
-    </div>
-    <button id="resetBtn" class="reset-btn" onclick="resetFilters()">🔄 پاک کردن فیلترها و نمایش همه استادکارها</button>
-  </div>
-
-  <div class="section-title">
-    <span>ویترین استادکاران تبریز</span>
-    <span class="badge-count" id="resultCount">۴ استادکار</span>
-  </div>
-
-  <div id="emptyMsg" class="empty-msg">
-    در این محله و تخصص هنوز استادکاری ثبت نشده است.<br>
-    اگر استادکار این محدوده هستید، همین الان رایگان مغازه خود را بسازید!
-  </div>
-
-  <div id="cardsList">
-    <!-- استادکار ۱ -->
-    <div class="card vip"
-         data-name="استاد رحیمی (نمونه)"
-         data-job="تاسیسات، لوله‌کشی و تشخیص ترکیدگی با دستگاه"
-         data-neighborhood="ائل‌گلی ولیعصر زعفرانیه رشدیه"
-         data-category="تاسیسات"
-         data-desc="۱۲ سال سابقه درخشان در تبریز | دارای جواز کسب و ضمانت کتبی کار"
-         data-hours="همه‌روزه ۸ صبح تا ۱۰ شب (اعزام فوری زیر ۳۰ دقیقه)"
-         data-phone="09306949824"
-         onclick="openShopFromCard(this)">
-      <div class="card-top-badges">
-        <span class="vip-bar">⭐ پین طلایی محله</span>
-        <span class="status-online">🟢 آماده اعزام</span>
-      </div>
-      <div class="card-header">
-        <div class="avatar">ر</div>
-        <div class="info">
-          <h3>استاد رحیمی (نمونه)</h3>
-          <span class="verified">✔ تاییدشده فیکس‌مارکت</span>
-          <div class="job">تاسیسات، لوله‌کشی و تشخیص ترکیدگی</div>
-        </div>
-      </div>
-      <div class="tags">
-        <span class="tag">📍 ائل‌گلی</span>
-        <span class="tag">📍 ولیعصر</span>
-        <span class="tag">📍 زعفرانیه</span>
-      </div>
-      <div class="card-footer">
-        <span>مشاهده مغازه و اطلاعات تماس</span>
-        <span>ورود به مغازه ←</span>
-      </div>
-    </div>
-
-    <!-- استادکار ۲ -->
-    <div class="card"
-         data-name="خدمات فنی ستاری (نمونه)"
-         data-job="نصب و تعمیر درب ضدسرقت، اتاقی و جک پارکینگی"
-         data-neighborhood="عباسی آبرسان چایکنار فهمیده"
-         data-category="درب"
-         data-desc="تخصصی‌ترین مرکز رگلاژ، تعویض قفل و نصب انواع درب ضدسرقت و کرکره برقی در کل تبریز"
-         data-hours="۸ صبح تا ۹ شب | مشاوره و بازدید در محل"
-         data-phone="09306949824"
-         onclick="openShopFromCard(this)">
-      <div class="card-top-badges">
-        <span></span>
-        <span class="status-online">🟢 آماده اعزام</span>
-      </div>
-      <div class="card-header">
-        <div class="avatar">س</div>
-        <div class="info">
-          <h3>خدمات فنی ستاری (نمونه)</h3>
-          <span class="verified">✔ تاییدشده فیکس‌مارکت</span>
-          <div class="job">نصب و تعمیر درب ضدسرقت، اتاقی و کرکره</div>
-        </div>
-      </div>
-      <div class="tags">
-        <span class="tag">📍 عباسی</span>
-        <span class="tag">📍 آبرسان</span>
-        <span class="tag">📍 چایکنار</span>
-      </div>
-      <div class="card-footer">
-        <span>مشاهده مغازه و اطلاعات تماس</span>
-        <span>ورود به مغازه ←</span>
-      </div>
-    </div>
-
-    <!-- استادکار ۳ -->
-    <div class="card"
-         data-name="مهندس محمدی (نمونه)"
-         data-job="تعمیر تخصصی پکیج، آبگرمکن و رادیاتور"
-         data-neighborhood="آبرسان نصف‌راه مارالان پاستور"
-         data-category="پکیج"
-         data-desc="سرویس کامل، اسیدشویی و رفع ارور پکیج‌های ایران‌رادیاتور، بوتان و خارجی با قطعات اصلی"
-         data-hours="۹ صبح تا ۹ شب"
-         data-phone="09306949824"
-         onclick="openShopFromCard(this)">
-      <div class="card-top-badges">
-        <span></span>
-        <span class="status-online">🟢 آماده اعزام</span>
-      </div>
-      <div class="card-header">
-        <div class="avatar">م</div>
-        <div class="info">
-          <h3>مهندس محمدی (نمونه)</h3>
-          <span class="verified">✔ تاییدشده فیکس‌مارکت</span>
-          <div class="job">تعمیر تخصصی پکیج و آبگرمکن دیواری</div>
-        </div>
-      </div>
-      <div class="tags">
-        <span class="tag">📍 آبرسان</span>
-        <span class="tag">📍 نصف‌راه</span>
-        <span class="tag">📍 مارالان</span>
-      </div>
-      <div class="card-footer">
-        <span>مشاهده مغازه و اطلاعات تماس</span>
-        <span>ورود به مغازه ←</span>
-      </div>
-    </div>
-
-    <!-- استادکار ۴ -->
-    <div class="card"
-         data-name="استاد علیزاده (نمونه)"
-         data-job="برق‌کاری ساختمان و تعمیر آیفون تصویری"
-         data-neighborhood="یاغچیان منظریه ائل‌گلی لاله"
-         data-category="برق"
-         data-desc="رفع اتصالی فوری، سیم‌کشی، نورپردازی مدرن و تعمیر برد آیفون‌های تصویری در محل"
-         data-hours="۸ صبح تا ۱۰ شب"
-         data-phone="09306949824"
-         onclick="openShopFromCard(this)">
-      <div class="card-top-badges">
-        <span></span>
-        <span class="status-online">🟢 آماده اعزام</span>
-      </div>
-      <div class="card-header">
-        <div class="avatar">ع</div>
-        <div class="info">
-          <h3>استاد علیزاده (نمونه)</h3>
-          <div class="job">برق‌کاری ساختمان و تعمیر آیفون تصویری</div>
-        </div>
-      </div>
-      <div class="tags">
-        <span class="tag">📍 یاغچیان</span>
-        <span class="tag">📍 منظریه</span>
-        <span class="tag">📍 ائل‌گلی</span>
-      </div>
-      <div class="card-footer">
-        <span>مشاهده مغازه و اطلاعات تماس</span>
-        <span>ورود به مغازه ←</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="cta-box">
-    <h3>استادکار فنی در تبریز هستید؟</h3>
-    <p style="font-size:0.84rem; color:#cbd5e1; margin-top:6px;">مغازه آنلاین خود را رایگان بسازید و مستقیم از محله خود مشتری بگیرید.</p>
-    <button class="btn-register" onclick="openRegisterModal()">➕ ساخت رایگان مغازه استادکار</button>
-  </div>
-
-  <footer>
-    <p>فیکس‌مارکت تبریز | پشتیبانی و مدیریت (امین): <a href="tel:09306949824" style="color:#1d4ed8; font-weight:bold; text-decoration:none;">09306949824</a></p>
-    <button class="admin-link" onclick="openAdminAuth()">⚙️ پنل ثبت حضوری و مدیریت امین</button>
-  </footer>
+  <div class="title">🔧 فیکس‌مارکت تبریز</div>
+  <div class="subtitle">بانک جامع استادکاران و خدمات فنی تمام محله‌های تبریز</div>
 </div>
 
-<!-- پنجره مغازه استادکار -->
-<div class="modal-overlay" id="shopModal" onclick="closeModals(event)">
-  <div class="modal-box" onclick="event.stopPropagation()">
-    <div class="modal-top">
-      <h3 id="mName" style="font-size:1.1rem; color:#0f172a;">نام استادکار</h3>
-      <button class="close-btn" onclick="hideAllModals()">بستن ✕</button>
+<div class="search-box">
+  <input id="q" class="search-input" placeholder="جستجو (محله، نام استادکار یا تخصص...)" oninput="render()" />
+  <div class="filters">
+    <select id="areaFilter" onchange="render()">
+      <option value="">همه محله‌های تبریز</option>
+      <option>آبرسان</option><option>ابوریحان</option><option>اتوبان پاسداران</option><option>الهیه</option>
+      <option>ائل‌گلی</option><option>ایده‌لو</option><option>بازار و تربیت</option><option>باسمنج</option>
+      <option>باغمیشه</option><option>پاستور و طالقانی</option><option>پرواز</option><option>تپلی‌باغ</option>
+      <option>چایکنار</option><option>چهارراه منصور</option><option>حکم‌آباد</option><option>خطیب</option>
+      <option>خیابان قدس</option><option>دارایی</option><option>راه‌آهن</option><option>رجایی‌شهر</option>
+      <option>رسالت</option><option>رشدیه</option><option>زعفرانیه</option><option>سرباز شهید</option>
+      <option>سردرود</option><option>سیلاب</option><option>شام‌غازی</option><option>شمس تبریزی</option>
+      <option>شهناز و شریعتی</option><option>شهر جدید سهند</option><option>شهرک ارم</option><option>شهرک اندیشه</option>
+      <option>شهرک نصر</option><option>عباسی</option><option>فرشته</option><option>قراملک</option>
+      <option>گلپارک</option><option>گلگشت</option><option>لاله و شهرک نور</option><option>مارالان</option>
+      <option>مرزداران</option><option>منظریه</option><option>میدان دانشگاه</option><option>میدان فهمیده</option>
+      <option>نصف‌راه</option><option>ولیامر</option><option>ولیعصر</option><option>یاغچیان</option>
+      <option>یکه‌دکان</option><option>یوسف‌آباد</option>
+    </select>
+    <select id="jobFilter" onchange="syncChip();render()">
+      <option value="">همه تخصص‌ها</option>
+      <option>لوله‌کشی</option><option>برقکاری</option><option>پکیج</option>
+      <option>درب</option><option>لوازم خانگی</option><option>کابینت</option>
+      <option>نقاشی</option><option>شیشه‌بری</option>
+    </select>
+  </div>
+  <button id="resetBtn" class="reset-btn" onclick="resetAll()">🔄 پاک کردن فیلترها و نمایش همه</button>
+</div>
+
+<div class="chips" id="chipBar">
+  <button class="chip active" onclick="pickChip(this,'')">همه</button>
+  <button class="chip" onclick="pickChip(this,'لوله‌کشی')">🚰 لوله‌کشی</button>
+  <button class="chip" onclick="pickChip(this,'پکیج')">🔥 پکیج</button>
+  <button class="chip" onclick="pickChip(this,'برقکاری')">⚡ برقکاری</button>
+  <button class="chip" onclick="pickChip(this,'درب')">🚪 درب و کرکره</button>
+  <button class="chip" onclick="pickChip(this,'لوازم خانگی')">🧺 لوازم خانگی</button>
+  <button class="chip" onclick="pickChip(this,'کابینت')">🪚 کابینت</button>
+</div>
+
+<div class="list-head">
+  <strong>ویترین استادکاران تبریز</strong>
+  <span id="countBadge" class="count">۴ استادکار</span>
+</div>
+
+<div id="cardsList" class="cards"></div>
+
+<div class="cta">
+  <h3>استادکار فنی در تبریز هستید؟</h3>
+  <p style="font-size:12px;color:#cbd5e1;margin-top:6px;">مغازه آنلاین خود را رایگان بسازید و مستقیم از محله خود مشتری بگیرید.</p>
+  <button onclick="openModal('regModal')">➕ ساخت رایگان مغازه استادکار</button>
+</div>
+
+<div class="footer">
+  <div>فیکسمارکت تبریز | پشتیبانی و مدیریت (امین): 09306949824</div>
+  <button class="admin-btn" onclick="openAdmin()">⚙ پنل ثبت حضوری و مدیریت امین</button>
+</div>
+
+<div id="shopModal" class="modal" onclick="if(event.target===this)closeModal('shopModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="mName">نام استادکار</h3>
+      <button class="close-btn" onclick="closeModal('shopModal')">بستن ✕</button>
     </div>
-    <div class="shop-detail-row"><strong>🔧 تخصص:</strong> <span id="mJob"></span></div>
-    <div class="shop-detail-row"><strong>📍 محله‌های فعالیت:</strong> <span id="mArea"></span></div>
-    <div class="shop-detail-row"><strong>📋 درباره مغازه و خدمات:</strong> <span id="mDesc"></span></div>
-    <div class="shop-detail-row"><strong>🕒 ساعت کاری:</strong> <span id="mHours"></span></div>
-    
-    <div class="contact-grid">
-      <a id="mCall" href="tel:09306949824" class="c-btn c-call">📞 تماس مستقیم با استادکار</a>
-      <button onclick="copyCurrentPhone()" class="c-btn c-copy">📋 کپی شماره تماس</button>
-      <button onclick="shareCurrentShop()" class="c-btn c-share">📤 ارسال مغازه به دیگران</button>
-      <a id="mBale" href="https://ble.ir" target="_blank" class="c-btn c-bale">💬 پیام در بله</a>
-      <a id="mRubika" href="https://rubika.ir" target="_blank" class="c-btn c-rubika">🟣 پیام در روبیکا</a>
-      <a id="mTg" href="https://t.me" target="_blank" class="c-btn c-tg">✈️ پیام در تلگرام</a>
+    <div class="detail-row"><strong>🔧 تخصص:</strong> <span id="mJob"></span></div>
+    <div class="detail-row"><strong>📍 محله‌ها:</strong> <span id="mAreas"></span></div>
+    <div class="detail-row"><strong>📋 توضیحات:</strong> <span id="mDesc"></span></div>
+    <div class="detail-row"><strong>🕒 ساعت کاری:</strong> <span id="mHours"></span></div>
+    <div class="action-grid">
+      <a id="mCall" class="btn btn-call" href="#">📞 تماس مستقیم با استادکار</a>
+      <a id="mSms" class="btn btn-sms" href="#">✉ ارسال پیامک درخواست به استادکار</a>
+      <button class="btn btn-gray" onclick="copyPhone()">📋 کپی شماره</button>
+      <button class="btn btn-gray" onclick="shareShop()">📤 ارسال مغازه</button>
+      <a id="mBale" class="btn btn-bale" target="_blank" href="#">💬 پیام در بله</a>
+      <a id="mRubika" class="btn btn-rubika" target="_blank" href="#">🟣 پیام در روبیکا</a>
+      <a id="mTg" class="btn btn-tg" target="_blank" href="#">✈ پیام در تلگرام</a>
     </div>
   </div>
 </div>
 
-<!-- پنجره ثبت نام استادکار -->
-<div class="modal-overlay" id="registerModal" onclick="closeModals(event)">
-  <div class="modal-box" onclick="event.stopPropaga
+<div id="regModal" class="modal" onclick="if(event.target===this)closeModal('regModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>ثبت رایگان مغازه استادکار</h3>
+      <button class="close-btn" onclick="closeModal('regModal')">بستن ✕</button>
+    </div>
+    <input id="rName" class="field" placeholder="نام و نام خانوادگی یا نام مغازه" />
+    <input id="rJob" class="field" placeholder="تخصص دقیق (مثلا: نصب درب ضدسرقت)" />
+    <input id="rAreas" class="field" placeholder="محله‌های فعالیت (مثلا: عباسی، آبرسان)" />
+    <input id="rPhone" class="field" placeholder="شماره تماس (09...)" />
+    <input id="rDesc" class="field" placeholder="توضیحات کوتاه و سابقه کار" />
+    <button class="btn btn-call" onclick="sendReg()">ارسال مشخصات به پشتیبانی امین</button>
+  </div>
+</div>
+
+<div id="adminModal" class="modal" onclick="if(event.target===this)closeModal('adminModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>پنل ثبت حضوری امین</h3>
+      <button class="close-btn" onclick="closeModal('adminModal')">بستن ✕</button>
+    </div>
+    <input id="aName" class="field" placeholder="نام استادکار" />
+    <input id="aJob" class="field" placeholder="تخصص" />
+    <input id="aAreas" class="field" placeholder="محله‌ها (با ویرگول فارسی جدا کنید)" />
+    <input id="aPhone" class="field" placeholder="شماره موبایل" />
+    <input id="aDesc" class="field" placeholder="توضیحات و سابقه کار" />
+    <div class="action-grid">
+      <button class="btn btn-call" onclick="addLocalShop()">ثبت فوری در گوشی</button>
+      <button class="btn btn-sms" onclick="copyGithubCode()">📋 کپی کد دائمی برای گیت‌هاب</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const defaultShops = [
+    { id: 1, name: "استاد رحیمی (نمونه)", job: "تاسیسات و لوله‌کشی", areas: ["ائل‌گلی", "ولیعصر", "زعفرانیه"], phone: "09306949824", desc: "تشخیص ترکیدگی با دستگاه و لوله‌کشی فوری", hours: "۸ صبح تا ۱۰ شب", pin: true, verified: true },
+    { id: 2, name: "خدمات فنی ستاری (نمونه)", job: "نصب و تعمیر درب ضدسرقت و کرکره", areas: ["عباسی", "آبرسان", "چایکنار"], phone: "09306949824", desc: "رگلاژ تخصصی درب ضدسرقت، اتاقی و کرکره برقی", hours: "۹ صبح تا ۹ شب", pin: false, verified: true },
+    { id: 3, name: "مهندس محمدی (نمونه)", job: "تعمیر پکیج و آبگرمکن", areas: ["آبرسان", "نصف‌راه", "مارالان"], phone: "09306949824", desc: "سرویس و تعمیر انواع پکیج ایرانی و خارجی در محل", hours: "۸ صبح تا ۱۱ شب", pin: false, verified: true },
+    { id: 4, name: "استاد علیزاده (نمونه)", job: "برقکاری و آیفون تصویری", areas: ["یاغچیان", "منظریه", "ائل‌گلی"], phone: "09306949824", desc: "رفع اتصالی برق و تعمیر پنل آیفون تصویری", hours: "۹ صبح تا ۸ شب", pin: false, verified: false }
+  ];
+
+  let shops = JSON.parse(localStorage.getItem("fm_shops")) || defaultShops;
+  let currentShop = null;
+
+  function pickChip(el, val) {
+    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+    el.classList.add("active");
+    document.getElementById("jobFilter").value = val;
+    render();
+  }
+
+  function syncChip() {
+    const val = document.getElementById("jobFilter").value;
+    document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.innerText.includes(val) && val !== "" || (val === "" && c.innerText === "همه")));
+  }
+
+  function render() {
+    const q = document.getElementById("q").value.trim();
+    const area = document.getElementById("areaFilter").value;
+    const job = document.getElementById("jobFilter").value;
+    document.getElementById("resetBtn").style.display = (q || area || job) ? "block" : "none";
+
+    const filtered = shops.filter(s => {
+      const matchQ = !q || s.name.includes(q) || s.job.includes(q) || s.areas.join(" ").includes(q);
+      const matchA = !area || s.areas.includes(area);
+      const matchJ = !job || s.job.includes(job);
+      return matchQ && matchA && matchJ;
+    });
+
+    document.getElementById("countBadge").innerText = filtered.length + " استادکار";
+    const list = document.getElementById("cardsList");
+    list.innerHTML = filtered.map(s => `
+      <div class="card ${s.pin ? 'pin' : ''}" onclick="openShop(${s.id})">
+        <div class="card-top">
+          <span class="status">🟢 آماده اعزام</span>
+          ${s.pin ? '<span class="gold">⭐ پین طلایی محله</span>' : ''}
+        </div>
+        <div class="card-body">
+          <div class="avatar">${s.name[0]}</div>
+          <div class="info">
+            <h3>${s.name}</h3>
+            ${s.verified ? '<div class="verified">✔ تاییدشده فیکسمارکت</div>' : ''}
+            <div class="job">${s.job}</div>
+          </div>
+        </div>
+        <div class="areas">${s.areas.map(a => `<span class="tag">📍 ${a}</span>`).join("")}</div>
+        <div class="card-foot">
+          <span>مشاهده مغازه و اطلاعات تماس</span>
+          <span>ورود به مغازه ←</span>
+        </div>
+      </div>
+    `).join("") || "<p style='text-align:center;padding:20px;color:#64748b;'>در این محله و تخصص هنوز استادکاری ثبت نشده است.</p>";
+  }
+
+  function openShop(id) {
+    currentShop = shops.find(s => s.id === id);
+    if (!currentShop) return;
+    document.getElementById("mName").innerText = currentShop.name;
+    document.getElementById("mJob").innerText = currentShop.job;
+    document.getElementById("mAreas").innerText = currentShop.areas.join("، ");
+    document.getElementById("mDesc").innerText = currentShop.desc;
+    document.getElementById("mHours").innerText = currentShop.hours || "تمام وقت";
+    document.getElementById("mCall").href = "tel:" + currentShop.phone;
+    const msg = encodeURIComponent("سلام، از سایت فیکس‌مارکت تبریز برای خدمات " + currentShop.job + " پیام می‌دهم.");
+    document.getElementById("mSms").href = "sms:" + currentShop.phone + "?body=" + msg;
+    document.getElementById("mBale").href = "https://ble.ir";
+    document.getElementById("mRubika").href = "https://rubika.ir";
+    document.getElementById("mTg").href = "https://t.me" + encodeURIComponent(location.href) + "&text=" + msg;
+    openModal("shopModal");
+  }
+
+  function copyPhone() {
+    if (!currentShop) return;
+    navigator.clipboard.writeText(currentShop.phone);
+    alert("شماره تماس کپی شد: " + currentShop.phone);
+  }
+
+  function shareShop() {
+    if (!currentShop) return;
+    const txt = currentShop.name + " - " + currentShop.job + "\nشماره تماس: " + currentShop.phone + "\n" + location.href;
+    if (navigator.share) navigator.share({ title: currentShop.name, text: txt });
+    else { navigator.clipboard.writeText(txt); alert("اطلاعات مغازه کپی شد."); }
+  }
+
+  function shareSite() {
+    if (navigator.share) navigator.share({ title: "فیکس‌مارکت تبریز", url: location.href });
+    else { navigator.clipboard.writeText(location.href); alert("لینک سایت کپی شد."); }
+  }
+
+  function resetAll() {
+    document.getElementById("q").value = "";
+    document.getElementById("areaFilter").value = "";
+    document.getElementById("jobFilter").value = "";
+    syncChip();
+    render();
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add("open"); }
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+  function sendReg() {
+    const n = document.getElementById("rName").value.trim();
+    const j = document.getElementById("rJob").value.trim();
+    const p = document.getElementById("rPhone").value.trim();
+    if (!n || !j || !p) return alert("لطفاً نام، تخصص و شماره تماس را وارد کنید.");
+    const body = encodeURIComponent(`درخواست ثبت مغازه در فیکس‌مارکت:\nنام: ${n}\nتخصص: ${j}\nمحله: ${document.getElementById("rAreas").value}\nشماره: ${p}`);
+    location.href = `sms:09306949824?body=${body}`;
+  }
+
+  function openAdmin() {
+    const pass = prompt("رمز مدیریت امین را وارد کنید:");
+    if (pass === "1383") openModal("adminModal");
+    else if (pass !== null) alert("رمز اشتباه است.");
+  }
+
+  function getAdminObject() {
+    const n = document.getElementById("aName").value.trim();
+    const j = document.getElementById("aJob").value.trim();
+    const a = document.getElementById("aAreas").value.split("،").map(x => x.trim()).filter(Boolean);
+    const p = document.getElementById("aPhone").value.trim();
+    const d = document.getElementById("aDesc").value.trim();
+    if (!n || !j || !p) return null;
+    return { id: Date.now(), name: n, job: j, areas: a.length ? a : ["تبریز"], phone: p, desc: d || "خدمات فنی در محل", hours: "تمام وقت", pin: false, verified: true };
+  }
+
+  function addLocalShop() {
+    const obj = getAdminObject();
+    if (!obj) return alert("نام، تخصص و شماره الزامی است.");
+    shops.unshift(obj);
+    localStorage.setItem("fm_shops", JSON.stringify(shops));
+    closeModal("adminModal");
+    render();
+    alert("استادکار در حافظه گوشی ثبت شد.");
+  }
+
+  function copyGithubCode() {
+    const obj = getAdminObject();
+    if (!obj) return alert("نام، تخصص و شماره الزامی است.");
+    const code = JSON.stringify(obj) + ",";
+    navigator.clipboard.writeText(code);
+    alert("کد استادکار کپی شد! این خط را داخل لیست defaultShops در گیت‌هاب اضافه کن.");
+  }
+
+  render();
+</script>
+</body>
+</html>
